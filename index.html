@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail Helper — Gmail automation for personal use</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="./logo.png" alt="Mail Helper">
+  <div>
+    <div class="name">Mail Helper</div>
+    <div class="tag">A personal Gmail utility</div>
+  </div>
+</header>
+
+<h1>Mail Helper</h1>
+<p class="meta">Last updated: 2026-10-27</p>
+
+<p>
+Mail Helper is a small, <strong>single-user</strong> command-line tool for automating the owner's own Gmail mailbox.
+It is not a public service, has no sign-up, and cannot be used by anyone other than the account owner.
+Its authorization screen appears only when the owner connects their own Google Account.
+</p>
+
+<h2>What it does</h2>
+<ul>
+  <li>Reads message headers, snippets and labels of the owner's own mailbox.</li>
+  <li>Marks messages of selected senders as read in bulk.</li>
+  <li>Produces a daily digest of new mail for the owner.</li>
+  <li>Sends short status messages from the owner's account to the owner's other address.</li>
+  <li>Manages labels and drafts in the owner's mailbox.</li>
+</ul>
+
+<h2>How it accesses Gmail</h2>
+<p>
+Mail Helper is a desktop OAuth client. It connects with the standard Google OAuth 2.0
+authorization-code flow, using an HTTP loopback redirect, and requests only the scopes it needs:
+</p>
+<table>
+  <tr><th>Scope</th><th>Used for</th></tr>
+  <tr><td><code>gmail.modify</code></td><td>Reading messages and marking them as read</td></tr>
+  <tr><td><code>gmail.send</code></td><td>Sending status messages to the owner</td></tr>
+  <tr><td><code>gmail.labels</code></td><td>Creating and applying labels</td></tr>
+  <tr><td><code>userinfo.email</code>, <code>openid</code></td><td>Showing which account is connected</td></tr>
+</table>
+<p>
+OAuth tokens are stored on the owner's own machine and refreshed automatically.
+No Google user data is sent to any external server: the tool talks directly from the local
+machine to the Gmail API over HTTPS.
+</p>
+
+<h2>Description / 概要</h2>
+<p>
+This application is a locally executed automation script for a single Google account.
+It does not provide accounts to third parties, does not resell or redistribute Google user data,
+and does not operate any backend server. See the
+<a href="./privacy.html">Privacy Policy</a> and <a href="./terms.html">Terms of Use</a>.
+</p>
+
+<nav>
+  <a href="./index.html">Home</a> ·
+  <a href="./privacy.html">Privacy Policy</a> ·
+  <a href="./terms.html">Terms of Use</a>
+</nav>
+
+</div>
+</body>
+</html>
